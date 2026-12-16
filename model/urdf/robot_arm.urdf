@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  6-DOF robot arm with gripper, for Gazebo and for the Python GUI.
+  Derived from a SolidWorks URDF export, with these changes:
+    - a "world" link and a fixed joint that stands the robot upright and anchors it
+      to the floor (in the original export the arm points along -Y; it is rotated
+      to point along +Z)
+    - position transmissions for J1..J6 and the fingers G1, G2
+    - the gazebo_ros_control plugin
+  Joint position in Gazebo = q_DH + offset, with offset = [90 0 90 0 -90 90] degrees
+-->
+<robot
+  name="robot_arm">
+  <link name="world"/>
+  <joint name="world_fixed" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="-0.0458353844859506 0 0.1156" rpy="-1.5707963267949 0 1.5707963267949"/>
+  </joint>
+
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.00367058563299693 0.0933381260571284 -0.0458353830398066"
+        rpy="0 0 0" />
+      <mass
+        value="0.126692407893745" />
+      <inertia
+        ixx="0.000129433216549497"
+        ixy="1.94574212007211E-07"
+        ixz="1.1323965382386E-11"
+        iyy="0.000213743070623249"
+        iyz="1.17567440038165E-12"
+        izz="0.000136262285260131" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="L1">
+    <inertial>
+      <origin
+        xyz="-0.00443105135587202 0.0218116678312247 0.0827251284680084"
+        rpy="0 0 0" />
+      <mass
+        value="0.133911813247914" />
+      <inertia
+        ixx="0.00013002911495229"
+        ixy="4.44697554210092E-06"
+        ixz="-4.78328166366204E-07"
+        iyy="0.000126639758365921"
+        iyz="-2.61095007473636E-05"
+        izz="0.000114797867439418" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="J1"
+    type="revolute">
+    <origin
+      xyz="0 0.1156 -0.0458353844859506"
+      rpy="1.5707963267949 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="L1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="1.079"
+      velocity="7.48" />
+  </joint>
+  <link
+    name="L2">
+    <inertial>
+      <origin
+        xyz="-0.00608867900215924 -0.0444379109631007 -0.0330446014861314"
+        rpy="0 0 0" />
+      <mass
+        value="0.038359747756447" />
+      <inertia
+        ixx="4.68778459714739E-05"
+        ixy="-5.40743539841408E-06"
+        ixz="-1.75391947437851E-08"
+        iyy="6.53882681593478E-06"
+        iyz="-1.30917551306023E-07"
+        izz="5.16697969901233E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="J2"
+    type="revolute">
+    <origin
+      xyz="0 0.0458353844859508 0.1156"
+      rpy="-1.5707963267949 0 0" />
+    <parent
+      link="L1" />
+    <child
+      link="L2" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="1.079"
+      velocity="7.48" />
+  </joint>
+  <link
+    name="L3">
+    <inertial>
+      <origin
+        xyz="0.0222448788262649 -0.000737397878230572 -0.010831107281987"
+        rpy="0 0 0" />
+      <mass
+        value="0.0638615336171545" />
+      <inertia
+        ixx="1.04985143005E-05"
+        ixy="-2.80265862376232E-07"
+        ixz="6.99184854206847E-07"
+        iyy="2.94035372457835E-05"
+        iyz="9.70751560539154E-08"
+        izz="2.92247786230848E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="J3"
+    type="revolute">
+    <origin
+      xyz="-0.0130632307301582 -0.0991430885281001 6.46155140490712E-05"
+      rpy="0 0 0" />
+    <parent
+      link="L2" />
+    <child
+      link="L3" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="1.079"
+      velocity="7.48" />
+  </joint>
+  <link
+    name="L4">
+    <inertial>
+      <origin
+        xyz="0.0197223808424214 2.43214249295853E-08 -0.0341634453960156"
+        rpy="0 0 0" />
+      <mass
+        value="0.0185045753800044" />
+      <inertia
+        ixx="3.19086783316495E-06"
+        ixy="2.65032064132219E-12"
+        ixz="4.90026612925605E-07"
+        iyy="3.16570992435937E-06"
+        iyz="1.11681570843312E-12"
+        izz="2.10530860088106E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="J4"
+    type="revolute">
+    <origin
+      xyz="0.0598963000396897 0.000299999999999967 -0.0209000000000001"
+      rpy="1.57079632679481 -1.54825292901776 -1.57079632679481" />
+    <parent
+      link="L3" />
+    <child
+      link="L4" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="1.079"
+      velocity="7.48" />
+  </joint>
+  <link
+    name="L5">
+    <inertial>
+      <origin
+        xyz="0.020296 -0.0034465 -0.027068"
+        rpy="0 0 0" />
+      <mass
+        value="0.017918" />
+      <inertia
+        ixx="2.3523E-06"
+        ixy="2.171E-07"
+        ixz="5.2288E-07"
+        iyy="3.0039E-06"
+        iyz="-1.4219E-07"
+        izz="3.9069E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="J5"
+    type="revolute">
+    <origin
+      xyz="0.0299 0 -0.043354"
+      rpy="-1.5708 0 -1.5708" />
+    <parent
+      link="L4" />
+    <child
+      link="L5" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="1.079"
+      velocity="7.48" />
+  </joint>
+  <link
+    name="L6">
+    <inertial>
+      <origin
+        xyz="-0.00306041115627001 -0.00875410574727341 -0.0457973297735648"
+        rpy="0 0 0" />
+      <mass
+        value="0.0360801743052098" />
+      <inertia
+        ixx="5.60250190181694E-06"
+        ixy="-5.19683819007293E-08"
+        ixz="4.34918318562159E-07"
+        iyy="8.06799678924469E-06"
+        iyz="-2.46255241424429E-08"
+        izz="3.58877505865136E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://robot_arm/meshes/L6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="J6"
+    type="revolute">
+    <origin
+      xyz="0.0183864315658779 -0.000100000000000017 -0.0302001372677293"
+      rpy="-1.5707963267949 0 1.5707963267949" />
+    <parent
+      link="L5" />
+    <child
+      link="L6" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="1.079"
+      velocity="7.48" />
+  </joint>
+  <link
+    name="Finger1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1E-06" ixy="0" ixz="0" iyy="1E-06" iyz="0" izz="1E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm/meshes/Finger1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm/meshes/Finger1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="G1"
+    type="revolute">
+    <origin xyz="0.01838934 -0.01264995 -0.05122026" rpy="0 0 0" />
+    <parent link="L6" />
+    <child link="Finger1" />
+    <axis xyz="-0.040783 -0.999168 0.000000" />
+    <limit lower="0" upper="1.553597" effort="0.3" velocity="6.0" />
+  </joint>
+  <link
+    name="Finger2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="1E-06" ixy="0" ixz="0" iyy="1E-06" iyz="0" izz="1E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm/meshes/Finger2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm/meshes/Finger2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="G2"
+    type="revolute">
+    <origin xyz="-0.00848828 -0.01155291 -0.05122026" rpy="0 0 0" />
+    <parent link="L6" />
+    <child link="Finger2" />
+    <axis xyz="0.040783 0.999168 0.000000" />
+    <limit lower="0" upper="1.447509" effort="0.3" velocity="6.0" />
+  </joint>
+
+  <transmission name="trans_J1">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="J1">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_J1">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_J2">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="J2">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_J2">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_J3">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="J3">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_J3">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_J4">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="J4">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_J4">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_J5">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="J5">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_J5">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_J6">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="J6">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_J6">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_G1">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="G1">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_G1">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_G2">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="G2">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="motor_G2">
+      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+      <robotNamespace>/robot_arm</robotNamespace>
+    </plugin>
+  </gazebo>
+</robot>

@@ -1,0 +1,5 @@
+numpy
+pyserial
+PySide6-Essentials
+pyqtgraph
+PyOpenGL>=3.1.7,<4
